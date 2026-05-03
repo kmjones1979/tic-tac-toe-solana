@@ -161,9 +161,9 @@ export function GameBoard({ gameAddress }: Props) {
                     : "border-tropical-teal/40 bg-ink-black"
                 } min-h-[96px] text-6xl font-black ${
                   cell === 1
-                    ? "text-electric-aqua drop-shadow-[0_0_12px_rgba(100,233,238,0.6)]"
+                    ? "text-wisteria-blue drop-shadow-[0_0_12px_rgba(122,156,198,0.65)]"
                     : cell === 2
-                      ? "text-sky-blue drop-shadow-[0_0_12px_rgba(151,200,235,0.55)]"
+                      ? "text-powder-blue drop-shadow-[0_0_12px_rgba(159,187,204,0.75)]"
                       : ""
                 } ${isPending ? "animate-pulse" : ""}`}
                 aria-label={`tile ${r},${c}`}
@@ -171,7 +171,7 @@ export function GameBoard({ gameAddress }: Props) {
                 {MARK_LABEL[cell] ?? ""}
               </button>
             );
-          }),
+          })
         )}
       </div>
 
@@ -212,7 +212,9 @@ function PlayerLine({
   );
 }
 
-function boardToMatrix(rows: ReadonlyArray<Uint8Array | ArrayLike<number>>): number[][] {
+function boardToMatrix(
+  rows: ReadonlyArray<Uint8Array | ArrayLike<number>>
+): number[][] {
   return rows.map((row) => {
     const arr = Array.from(row as ArrayLike<number>);
     return [arr[0] ?? 0, arr[1] ?? 0, arr[2] ?? 0];
@@ -228,15 +230,25 @@ type Status =
   | { kind: "won-them"; message: string }
   | { kind: "tie"; message: string };
 
-function derivedStatus(game: Game | undefined, me: Address | undefined): Status {
+function derivedStatus(
+  game: Game | undefined,
+  me: Address | undefined
+): Status {
   if (!game) return { kind: "not-connected", message: "Loading..." };
 
   if (isGameState("Won", game.state)) {
-    if (!me) return { kind: "won-them", message: `Game over — ${shortAddr(game.state.winner)} wins` };
+    if (!me)
+      return {
+        kind: "won-them",
+        message: `Game over — ${shortAddr(game.state.winner)} wins`,
+      };
     if (me === game.state.winner) {
       return { kind: "won-you", message: "You won! 🎉" };
     }
-    return { kind: "won-them", message: `${shortAddr(game.state.winner)} wins` };
+    return {
+      kind: "won-them",
+      message: `${shortAddr(game.state.winner)} wins`,
+    };
   }
   if (isGameState("Tie", game.state)) {
     return { kind: "tie", message: "Tie game" };

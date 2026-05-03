@@ -80,7 +80,7 @@ export function Lobby() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-tropical-teal/40 bg-dark-teal/60 p-6 shadow-[0_20px_80px_-50px_rgba(0,0,0,0.5)]">
+      <section className="rounded-2xl border border-tropical-teal/40 bg-dark-teal/60 p-6 shadow-[0_24px_60px_-36px_rgba(122,156,198,0.45)]">
         <h2 className="text-lg font-semibold text-sky-blue">New game</h2>
         <p className="mt-1 text-sm text-sky-blue/70">
           Paste your opponent&apos;s wallet address and start a new on-chain
@@ -98,7 +98,7 @@ export function Lobby() {
           <button
             onClick={handleCreate}
             disabled={!isConnected || isSending || !opponent.trim()}
-            className="rounded-lg bg-tropical-teal px-5 py-2.5 text-sm font-semibold text-ink-black transition hover:bg-electric-aqua hover:shadow-aqua-glow disabled:opacity-40 disabled:hover:bg-tropical-teal disabled:hover:shadow-none"
+            className="rounded-lg bg-tropical-teal px-5 py-2.5 text-sm font-semibold text-lime-cream transition hover:bg-electric-aqua hover:shadow-aqua-glow disabled:opacity-40 disabled:hover:bg-tropical-teal disabled:hover:shadow-none"
           >
             {isSending ? "Creating..." : "Create game"}
           </button>
@@ -113,8 +113,7 @@ export function Lobby() {
       <section className="rounded-2xl border border-tropical-teal/40 bg-dark-teal/60 p-6">
         <h2 className="text-lg font-semibold text-sky-blue">Open a game</h2>
         <p className="mt-1 text-sm text-sky-blue/70">
-          Paste a game account address to jump into a game someone else
-          created.
+          Paste a game account address to jump into a game someone else created.
         </p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <input
@@ -150,11 +149,13 @@ export function Lobby() {
             Connect a wallet to see games you started.
           </p>
         )}
-        {isConnected && (myGames.data?.length ?? 0) === 0 && !myGames.isLoading && (
-          <p className="mt-3 text-sm text-sky-blue/60">
-            No games yet. Create one above.
-          </p>
-        )}
+        {isConnected &&
+          (myGames.data?.length ?? 0) === 0 &&
+          !myGames.isLoading && (
+            <p className="mt-3 text-sm text-sky-blue/60">
+              No games yet. Create one above.
+            </p>
+          )}
         <ul className="mt-4 space-y-2">
           {myGames.data?.map((g: GameSummary) => {
             const stateLabel = isGameState("Won", g.game.state)
