@@ -8,16 +8,14 @@ import { useBalance } from "./lib/hooks/use-balance";
 import { lamportsToSolString } from "./lib/lamports";
 import { useSolanaClient } from "./lib/solana-client-context";
 import { ellipsify } from "./lib/explorer";
-import { VaultCard } from "./components/vault-card";
-import { GridBackground } from "./components/grid-background";
-import { ThemeToggle } from "./components/theme-toggle";
+import { useCluster } from "./components/cluster-context";
 import { ClusterSelect } from "./components/cluster-select";
 import { WalletButton } from "./components/wallet-button";
-import { useCluster } from "./components/cluster-context";
+import { Lobby } from "./components/lobby";
 
 export default function Home() {
   const { wallet, status } = useWallet();
-  const { cluster, getExplorerUrl } = useCluster();
+  const { getExplorerUrl } = useCluster();
   const client = useSolanaClient();
 
   const address = wallet?.account.address;
@@ -70,200 +68,91 @@ export default function Home() {
                 </a>
               ),
             }
-          : undefined
+          : undefined,
       );
     }
   };
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
-      <GridBackground />
-
+    <div className="relative min-h-screen bg-ink-black text-sky-blue">
+      <div className="pointer-events-none absolute inset-0 bg-app-gradient opacity-10" />
       <div className="relative z-10">
-        {/* Header */}
-        <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <span className="text-sm font-semibold tracking-tight">
-            Solana Starter Kit
+        <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+          <span className="text-sm font-semibold tracking-wide text-sky-blue/80">
+            Decentralized Tic Tac Toe
           </span>
           <div className="flex items-center gap-3">
-            <ThemeToggle />
             <ClusterSelect />
             <WalletButton />
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl px-6">
-          {/* Hero */}
-          <section className="pt-6 pb-20 md:pt-8 md:pb-32">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <div>
-                <h1 className="font-black tracking-tight text-foreground">
-                  <span className="block text-6xl md:text-7xl">Anchor</span>
-                  <span className="block text-7xl md:text-8xl">Vault</span>
-                </h1>
-              </div>
-
-              <div className="flex max-w-2xl flex-col gap-3">
-                <p className="text-base leading-relaxed text-foreground/50">
-                  This program creates a personal vault for each user using a
-                  Program Derived Address (PDA). Connect your wallet, deposit
-                  SOL into your vault, and withdraw it anytime. Only you can
-                  access your funds.
-                </p>
-                <p className="text-sm leading-relaxed text-foreground/40">
-                  The vault is an{" "}
-                  <a
-                    href="https://www.anchor-lang.com/docs/introduction"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2"
-                  >
-                    Anchor
-                  </a>{" "}
-                  program you can deploy to localnet or devnet and modify
-                  yourself. Check the README for setup instructions.
-                </p>
-                <div className="flex flex-wrap gap-4">
-                  <a
-                    href="https://solana.com/docs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-foreground/70 underline underline-offset-4 transition-colors hover:text-foreground"
-                  >
-                    Solana docs
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
-                  <a
-                    href="https://www.anchor-lang.com/docs/introduction"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-foreground/70 underline underline-offset-4 transition-colors hover:text-foreground"
-                  >
-                    Anchor docs
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
-                  <a
-                    href="https://faucet.solana.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-foreground/70 underline underline-offset-4 transition-colors hover:text-foreground"
-                  >
-                    Faucet
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+        <main className="mx-auto max-w-5xl px-6 pb-24">
+          <section className="pt-4 pb-10">
+            <h1 className="bg-gradient-to-r from-tropical-teal via-electric-aqua to-sky-blue bg-clip-text text-5xl font-black leading-tight tracking-tight text-transparent md:text-7xl">
+              Tic Tac Toe
+              <br />
+              On Solana
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-sky-blue/70">
+              Two wallets, one PDA, three-in-a-row. Every move is a devnet
+              transaction. Pick an opponent, share the game address, and play.
+            </p>
           </section>
 
-          {/* Template content */}
-          <div className="space-y-10 pb-20">
-            {/* Wallet Balance */}
-            {status === "connected" && address && (
-              <section className="relative w-full overflow-hidden rounded-2xl border border-border-low bg-card px-5 py-5">
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-100 dark:opacity-0"
-                  aria-hidden="true"
-                  style={{
-                    backgroundImage: `
-                      linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px)
-                    `,
-                    backgroundSize: "24px 24px",
-                    mask: "radial-gradient(ellipse 80% 80% at 50% 0%, black, transparent)",
-                    WebkitMask:
-                      "radial-gradient(ellipse 80% 80% at 50% 0%, black, transparent)",
-                  }}
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-0 dark:opacity-100"
-                  aria-hidden="true"
-                  style={{
-                    backgroundImage: `
-                      linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)
-                    `,
-                    backgroundSize: "24px 24px",
-                    mask: "radial-gradient(ellipse 80% 80% at 50% 0%, black, transparent)",
-                    WebkitMask:
-                      "radial-gradient(ellipse 80% 80% at 50% 0%, black, transparent)",
-                  }}
-                />
-                <div className="relative flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cream">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-4 w-4 text-foreground/70"
-                      >
-                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
-                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
-                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
-                      </svg>
-                    </div>
-                    <span className="text-sm font-medium">Wallet Balance</span>
-                    <button
-                      onClick={handleCopy}
-                      className="flex cursor-pointer items-center gap-1.5 font-mono text-xs text-muted transition hover:text-foreground"
-                    >
-                      {ellipsify(address, 4)}
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-3 w-3"
-                      >
-                        {copied ? (
-                          <path d="M20 6 9 17l-5-5" />
-                        ) : (
-                          <>
-                            <rect
-                              width="14"
-                              height="14"
-                              x="8"
-                              y="8"
-                              rx="2"
-                              ry="2"
-                            />
-                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                          </>
-                        )}
-                      </svg>
-                    </button>
-                  </div>
-                  {cluster !== "mainnet" && (
-                    <button
-                      onClick={handleAirdrop}
-                      className="cursor-pointer rounded-lg border border-border-low px-3 py-1.5 text-xs font-medium transition hover:bg-cream"
-                    >
-                      Airdrop
-                    </button>
-                  )}
-                </div>
-                <p className="relative mt-4 font-mono text-4xl font-bold tabular-nums tracking-tight">
-                  {balance.lamports != null
-                    ? lamportsToSolString(balance.lamports)
-                    : "\u2014"}
-                  <span className="ml-1.5 text-lg font-normal text-muted">
-                    SOL
+          {status === "connected" && address && (
+            <section className="mb-8 rounded-2xl border border-tropical-teal/40 bg-dark-teal/60 px-5 py-5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-medium text-sky-blue">
+                    Your devnet balance
                   </span>
-                </p>
-              </section>
-            )}
+                  <button
+                    onClick={handleCopy}
+                    className="flex cursor-pointer items-center gap-1.5 font-mono text-xs text-sky-blue/70 transition hover:text-electric-aqua"
+                  >
+                    {ellipsify(address, 4)}
+                    {copied ? " · copied" : ""}
+                  </button>
+                </div>
+                <button
+                  onClick={handleAirdrop}
+                  className="rounded-lg border border-sky-blue/60 px-3 py-1.5 text-xs font-medium text-sky-blue transition hover:bg-sky-blue/10"
+                >
+                  Request airdrop
+                </button>
+              </div>
+              <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-sky-blue">
+                {balance.lamports != null
+                  ? lamportsToSolString(balance.lamports)
+                  : "—"}
+                <span className="ml-1.5 text-base font-normal text-sky-blue/60">
+                  SOL
+                </span>
+              </p>
+            </section>
+          )}
 
-            {/* Vault Program Section */}
-            <VaultCard />
-          </div>
+          <Lobby />
+
+          <footer className="mt-12 flex flex-wrap gap-4 text-xs text-sky-blue/50">
+            <a
+              href="https://explorer.solana.com/address/CVXwW52wHhVqQ5whZVfmgu28bcsGgYtmKf5KwPHSTfZb?cluster=devnet"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 hover:underline"
+            >
+              View program on explorer
+            </a>
+            <a
+              href="https://faucet.solana.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 hover:underline"
+            >
+              Devnet faucet
+            </a>
+          </footer>
         </main>
       </div>
     </div>

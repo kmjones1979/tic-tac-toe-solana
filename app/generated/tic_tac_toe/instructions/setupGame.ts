@@ -10,6 +10,8 @@ import {
   combineCodec,
   fixDecoderSize,
   fixEncoderSize,
+  getAddressDecoder,
+  getAddressEncoder,
   getBytesDecoder,
   getBytesEncoder,
   getStructDecoder,
@@ -32,26 +34,27 @@ import {
   type WritableAccount,
   type WritableSignerAccount,
 } from "@solana/kit";
-import { findVaultPda } from "../pdas";
-import { VAULT_PROGRAM_ADDRESS } from "../programs";
+import { findGamePda } from "../pdas";
+import { TIC_TAC_TOE_PROGRAM_ADDRESS } from "../programs";
 import {
   expectAddress,
+  expectSome,
   getAccountMetaFactory,
   type ResolvedAccount,
 } from "../shared";
 
-export const DEPOSIT_DISCRIMINATOR = new Uint8Array([
-  242, 35, 198, 137, 82, 225, 242, 182,
+export const SETUP_GAME_DISCRIMINATOR = new Uint8Array([
+  180, 218, 128, 75, 58, 222, 35, 82,
 ]);
 
-export function getDepositDiscriminatorBytes() {
-  return fixEncoderSize(getBytesEncoder(), 8).encode(DEPOSIT_DISCRIMINATOR);
+export function getSetupGameDiscriminatorBytes() {
+  return fixEncoderSize(getBytesEncoder(), 8).encode(SETUP_GAME_DISCRIMINATOR);
 }
 
-export type DepositInstruction<
-  TProgram extends string = typeof VAULT_PROGRAM_ADDRESS,
-  TAccountSigner extends string | AccountMeta<string> = string,
-  TAccountVault extends string | AccountMeta<string> = string,
+export type SetupGameInstruction<
+  TProgram extends string = typeof TIC_TAC_TOE_PROGRAM_ADDRESS,
+  TAccountPlayerOne extends string | AccountMeta<string> = string,
+  TAccountGame extends string | AccountMeta<string> = string,
   TAccountSystemProgram extends string | AccountMeta<string> =
     "11111111111111111111111111111111",
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
@@ -59,13 +62,13 @@ export type DepositInstruction<
   InstructionWithData<ReadonlyUint8Array> &
   InstructionWithAccounts<
     [
-      TAccountSigner extends string
-        ? WritableSignerAccount<TAccountSigner> &
-            AccountSignerMeta<TAccountSigner>
-        : TAccountSigner,
-      TAccountVault extends string
-        ? WritableAccount<TAccountVault>
-        : TAccountVault,
+      TAccountPlayerOne extends string
+        ? WritableSignerAccount<TAccountPlayerOne> &
+            AccountSignerMeta<TAccountPlayerOne>
+        : TAccountPlayerOne,
+      TAccountGame extends string
+        ? WritableAccount<TAccountGame>
+        : TAccountGame,
       TAccountSystemProgram extends string
         ? ReadonlyAccount<TAccountSystemProgram>
         : TAccountSystemProgram,
@@ -73,78 +76,85 @@ export type DepositInstruction<
     ]
   >;
 
-export type DepositInstructionData = {
+export type SetupGameInstructionData = {
   discriminator: ReadonlyUint8Array;
-  amount: bigint;
+  gameId: bigint;
+  playerTwo: Address;
 };
 
-export type DepositInstructionDataArgs = { amount: number | bigint };
+export type SetupGameInstructionDataArgs = {
+  gameId: number | bigint;
+  playerTwo: Address;
+};
 
-export function getDepositInstructionDataEncoder(): FixedSizeEncoder<DepositInstructionDataArgs> {
+export function getSetupGameInstructionDataEncoder(): FixedSizeEncoder<SetupGameInstructionDataArgs> {
   return transformEncoder(
     getStructEncoder([
       ["discriminator", fixEncoderSize(getBytesEncoder(), 8)],
-      ["amount", getU64Encoder()],
+      ["gameId", getU64Encoder()],
+      ["playerTwo", getAddressEncoder()],
     ]),
-    (value) => ({ ...value, discriminator: DEPOSIT_DISCRIMINATOR }),
+    (value) => ({ ...value, discriminator: SETUP_GAME_DISCRIMINATOR }),
   );
 }
 
-export function getDepositInstructionDataDecoder(): FixedSizeDecoder<DepositInstructionData> {
+export function getSetupGameInstructionDataDecoder(): FixedSizeDecoder<SetupGameInstructionData> {
   return getStructDecoder([
     ["discriminator", fixDecoderSize(getBytesDecoder(), 8)],
-    ["amount", getU64Decoder()],
+    ["gameId", getU64Decoder()],
+    ["playerTwo", getAddressDecoder()],
   ]);
 }
 
-export function getDepositInstructionDataCodec(): FixedSizeCodec<
-  DepositInstructionDataArgs,
-  DepositInstructionData
+export function getSetupGameInstructionDataCodec(): FixedSizeCodec<
+  SetupGameInstructionDataArgs,
+  SetupGameInstructionData
 > {
   return combineCodec(
-    getDepositInstructionDataEncoder(),
-    getDepositInstructionDataDecoder(),
+    getSetupGameInstructionDataEncoder(),
+    getSetupGameInstructionDataDecoder(),
   );
 }
 
-export type DepositAsyncInput<
-  TAccountSigner extends string = string,
-  TAccountVault extends string = string,
+export type SetupGameAsyncInput<
+  TAccountPlayerOne extends string = string,
+  TAccountGame extends string = string,
   TAccountSystemProgram extends string = string,
 > = {
-  signer: TransactionSigner<TAccountSigner>;
-  vault?: Address<TAccountVault>;
+  playerOne: TransactionSigner<TAccountPlayerOne>;
+  game?: Address<TAccountGame>;
   systemProgram?: Address<TAccountSystemProgram>;
-  amount: DepositInstructionDataArgs["amount"];
+  gameId: SetupGameInstructionDataArgs["gameId"];
+  playerTwo: SetupGameInstructionDataArgs["playerTwo"];
 };
 
-export async function getDepositInstructionAsync<
-  TAccountSigner extends string,
-  TAccountVault extends string,
+export async function getSetupGameInstructionAsync<
+  TAccountPlayerOne extends string,
+  TAccountGame extends string,
   TAccountSystemProgram extends string,
-  TProgramAddress extends Address = typeof VAULT_PROGRAM_ADDRESS,
+  TProgramAddress extends Address = typeof TIC_TAC_TOE_PROGRAM_ADDRESS,
 >(
-  input: DepositAsyncInput<
-    TAccountSigner,
-    TAccountVault,
+  input: SetupGameAsyncInput<
+    TAccountPlayerOne,
+    TAccountGame,
     TAccountSystemProgram
   >,
   config?: { programAddress?: TProgramAddress },
 ): Promise<
-  DepositInstruction<
+  SetupGameInstruction<
     TProgramAddress,
-    TAccountSigner,
-    TAccountVault,
+    TAccountPlayerOne,
+    TAccountGame,
     TAccountSystemProgram
   >
 > {
   // Program address.
-  const programAddress = config?.programAddress ?? VAULT_PROGRAM_ADDRESS;
+  const programAddress = config?.programAddress ?? TIC_TAC_TOE_PROGRAM_ADDRESS;
 
   // Original accounts.
   const originalAccounts = {
-    signer: { value: input.signer ?? null, isWritable: true },
-    vault: { value: input.vault ?? null, isWritable: true },
+    playerOne: { value: input.playerOne ?? null, isWritable: true },
+    game: { value: input.game ?? null, isWritable: true },
     systemProgram: { value: input.systemProgram ?? null, isWritable: false },
   };
   const accounts = originalAccounts as Record<
@@ -156,9 +166,10 @@ export async function getDepositInstructionAsync<
   const args = { ...input };
 
   // Resolve default values.
-  if (!accounts.vault.value) {
-    accounts.vault.value = await findVaultPda({
-      signer: expectAddress(accounts.signer.value),
+  if (!accounts.game.value) {
+    accounts.game.value = await findGamePda({
+      playerOne: expectAddress(accounts.playerOne.value),
+      gameId: expectSome(args.gameId),
     });
   }
   if (!accounts.systemProgram.value) {
@@ -169,54 +180,55 @@ export async function getDepositInstructionAsync<
   const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
   return Object.freeze({
     accounts: [
-      getAccountMeta(accounts.signer),
-      getAccountMeta(accounts.vault),
+      getAccountMeta(accounts.playerOne),
+      getAccountMeta(accounts.game),
       getAccountMeta(accounts.systemProgram),
     ],
-    data: getDepositInstructionDataEncoder().encode(
-      args as DepositInstructionDataArgs,
+    data: getSetupGameInstructionDataEncoder().encode(
+      args as SetupGameInstructionDataArgs,
     ),
     programAddress,
-  } as DepositInstruction<
+  } as SetupGameInstruction<
     TProgramAddress,
-    TAccountSigner,
-    TAccountVault,
+    TAccountPlayerOne,
+    TAccountGame,
     TAccountSystemProgram
   >);
 }
 
-export type DepositInput<
-  TAccountSigner extends string = string,
-  TAccountVault extends string = string,
+export type SetupGameInput<
+  TAccountPlayerOne extends string = string,
+  TAccountGame extends string = string,
   TAccountSystemProgram extends string = string,
 > = {
-  signer: TransactionSigner<TAccountSigner>;
-  vault: Address<TAccountVault>;
+  playerOne: TransactionSigner<TAccountPlayerOne>;
+  game: Address<TAccountGame>;
   systemProgram?: Address<TAccountSystemProgram>;
-  amount: DepositInstructionDataArgs["amount"];
+  gameId: SetupGameInstructionDataArgs["gameId"];
+  playerTwo: SetupGameInstructionDataArgs["playerTwo"];
 };
 
-export function getDepositInstruction<
-  TAccountSigner extends string,
-  TAccountVault extends string,
+export function getSetupGameInstruction<
+  TAccountPlayerOne extends string,
+  TAccountGame extends string,
   TAccountSystemProgram extends string,
-  TProgramAddress extends Address = typeof VAULT_PROGRAM_ADDRESS,
+  TProgramAddress extends Address = typeof TIC_TAC_TOE_PROGRAM_ADDRESS,
 >(
-  input: DepositInput<TAccountSigner, TAccountVault, TAccountSystemProgram>,
+  input: SetupGameInput<TAccountPlayerOne, TAccountGame, TAccountSystemProgram>,
   config?: { programAddress?: TProgramAddress },
-): DepositInstruction<
+): SetupGameInstruction<
   TProgramAddress,
-  TAccountSigner,
-  TAccountVault,
+  TAccountPlayerOne,
+  TAccountGame,
   TAccountSystemProgram
 > {
   // Program address.
-  const programAddress = config?.programAddress ?? VAULT_PROGRAM_ADDRESS;
+  const programAddress = config?.programAddress ?? TIC_TAC_TOE_PROGRAM_ADDRESS;
 
   // Original accounts.
   const originalAccounts = {
-    signer: { value: input.signer ?? null, isWritable: true },
-    vault: { value: input.vault ?? null, isWritable: true },
+    playerOne: { value: input.playerOne ?? null, isWritable: true },
+    game: { value: input.game ?? null, isWritable: true },
     systemProgram: { value: input.systemProgram ?? null, isWritable: false },
   };
   const accounts = originalAccounts as Record<
@@ -236,43 +248,43 @@ export function getDepositInstruction<
   const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
   return Object.freeze({
     accounts: [
-      getAccountMeta(accounts.signer),
-      getAccountMeta(accounts.vault),
+      getAccountMeta(accounts.playerOne),
+      getAccountMeta(accounts.game),
       getAccountMeta(accounts.systemProgram),
     ],
-    data: getDepositInstructionDataEncoder().encode(
-      args as DepositInstructionDataArgs,
+    data: getSetupGameInstructionDataEncoder().encode(
+      args as SetupGameInstructionDataArgs,
     ),
     programAddress,
-  } as DepositInstruction<
+  } as SetupGameInstruction<
     TProgramAddress,
-    TAccountSigner,
-    TAccountVault,
+    TAccountPlayerOne,
+    TAccountGame,
     TAccountSystemProgram
   >);
 }
 
-export type ParsedDepositInstruction<
-  TProgram extends string = typeof VAULT_PROGRAM_ADDRESS,
+export type ParsedSetupGameInstruction<
+  TProgram extends string = typeof TIC_TAC_TOE_PROGRAM_ADDRESS,
   TAccountMetas extends readonly AccountMeta[] = readonly AccountMeta[],
 > = {
   programAddress: Address<TProgram>;
   accounts: {
-    signer: TAccountMetas[0];
-    vault: TAccountMetas[1];
+    playerOne: TAccountMetas[0];
+    game: TAccountMetas[1];
     systemProgram: TAccountMetas[2];
   };
-  data: DepositInstructionData;
+  data: SetupGameInstructionData;
 };
 
-export function parseDepositInstruction<
+export function parseSetupGameInstruction<
   TProgram extends string,
   TAccountMetas extends readonly AccountMeta[],
 >(
   instruction: Instruction<TProgram> &
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
-): ParsedDepositInstruction<TProgram, TAccountMetas> {
+): ParsedSetupGameInstruction<TProgram, TAccountMetas> {
   if (instruction.accounts.length < 3) {
     // TODO: Coded error.
     throw new Error("Not enough accounts");
@@ -286,10 +298,10 @@ export function parseDepositInstruction<
   return {
     programAddress: instruction.programAddress,
     accounts: {
-      signer: getNextAccount(),
-      vault: getNextAccount(),
+      playerOne: getNextAccount(),
+      game: getNextAccount(),
       systemProgram: getNextAccount(),
     },
-    data: getDepositInstructionDataDecoder().decode(instruction.data),
+    data: getSetupGameInstructionDataDecoder().decode(instruction.data),
   };
 }

@@ -1,59 +1,82 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --primary: #171717;
-  --primary-foreground: #fafafa;
-  --muted: #737373;
-  --muted-foreground: #737373;
-  --card: #ffffff;
-  --card-foreground: #0a0a0a;
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --border: #e5e5e5;
-  --border-low: #f5f5f5;
-  --input: #e5e5e5;
-  --accent: #f5f5f5;
-  --accent-foreground: #171717;
-  --cream: #f5f5f5;
+  /* Core palette */
+  --ink-black: #001011;
+  --dark-teal: #093a3e;
+  --tropical-teal: #3aafb9;
+  --electric-aqua: #64e9ee;
+  --sky-blue: #97c8eb;
+
+  /* HSL equivalents */
+  --ink-black-hsl: 184 100% 3%;
+  --dark-teal-hsl: 185 75% 14%;
+  --tropical-teal-hsl: 185 52% 48%;
+  --electric-aqua-hsl: 182 80% 66%;
+  --sky-blue-hsl: 205 68% 76%;
+
+  /* Gradients */
+  --gradient-top: linear-gradient(0deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-right: linear-gradient(90deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-bottom: linear-gradient(180deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-left: linear-gradient(270deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-top-right: linear-gradient(45deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-bottom-right: linear-gradient(135deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-top-left: linear-gradient(225deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-bottom-left: linear-gradient(315deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-radial: radial-gradient(#001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+
+  /* Legacy theme aliases (so untouched template components still pull from the palette) */
+  --background: var(--ink-black);
+  --foreground: var(--sky-blue);
+  --primary: var(--tropical-teal);
+  --primary-foreground: var(--ink-black);
+  --muted: color-mix(in srgb, var(--sky-blue) 60%, transparent);
+  --muted-foreground: color-mix(in srgb, var(--sky-blue) 70%, transparent);
+  --card: color-mix(in srgb, var(--dark-teal) 80%, transparent);
+  --card-foreground: var(--sky-blue);
+  --popover: var(--dark-teal);
+  --popover-foreground: var(--sky-blue);
+  --border: color-mix(in srgb, var(--tropical-teal) 40%, transparent);
+  --border-low: color-mix(in srgb, var(--tropical-teal) 25%, transparent);
+  --input: color-mix(in srgb, var(--tropical-teal) 40%, transparent);
+  --accent: var(--tropical-teal);
+  --accent-foreground: var(--ink-black);
+  --cream: color-mix(in srgb, var(--dark-teal) 60%, transparent);
   --destructive: #ef4444;
   --destructive-foreground: #ef4444;
-  --ring: #a3a3a3;
+  --ring: var(--electric-aqua);
+  --secondary: var(--dark-teal);
+  --secondary-foreground: var(--sky-blue);
   --radius: 0.625rem;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #171717;
-  --muted: #a3a3a3;
-  --muted-foreground: #737373;
-  --card: #171717;
-  --card-foreground: #fafafa;
-  --popover: #171717;
-  --popover-foreground: #fafafa;
-  --border: #262626;
-  --border-low: rgba(38, 38, 38, 0.5);
-  --input: #262626;
-  --accent: #262626;
-  --accent-foreground: #fafafa;
-  --cream: #262626;
-  --destructive: #ef4444;
-  --destructive-foreground: #ef4444;
-  --ring: #525252;
-  --secondary: #262626;
-  --secondary-foreground: #fafafa;
+  /* Same palette in dark mode — there is no light mode */
 }
 
 @theme inline {
+  /* Custom palette tokens */
+  --color-ink-black: var(--ink-black);
+  --color-dark-teal: var(--dark-teal);
+  --color-tropical-teal: var(--tropical-teal);
+  --color-electric-aqua: var(--electric-aqua);
+  --color-sky-blue: var(--sky-blue);
+
+  /* Background image utilities (-> bg-app-gradient, bg-app-gradient-radial, ...) */
+  --background-image-app-gradient: var(--gradient-bottom-right);
+  --background-image-app-gradient-top: var(--gradient-top);
+  --background-image-app-gradient-right: var(--gradient-right);
+  --background-image-app-gradient-bottom: var(--gradient-bottom);
+  --background-image-app-gradient-left: var(--gradient-left);
+  --background-image-app-gradient-radial: var(--gradient-radial);
+
+  /* Shadow */
+  --shadow-aqua-glow: 0 0 24px rgba(100, 233, 238, 0.45);
+
+  /* Legacy mappings preserved so untouched components keep working */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -83,12 +106,14 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-transparent;
+  html,
+  body {
+    background-color: var(--ink-black);
+    color: var(--sky-blue);
+    font-family: var(--font-sans);
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: var(--font-sans);
+    @apply antialiased;
   }
 }

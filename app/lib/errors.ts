@@ -3,36 +3,41 @@ import {
   SOLANA_ERROR__INSTRUCTION_ERROR__CUSTOM,
 } from "@solana/kit";
 import {
-  getVaultErrorMessage,
-  VAULT_ERROR__VAULT_ALREADY_EXISTS,
-  VAULT_ERROR__INVALID_AMOUNT,
-  type VaultError,
-} from "../generated/vault";
+  getTicTacToeErrorMessage,
+  TIC_TAC_TOE_ERROR__GAME_ALREADY_OVER,
+  TIC_TAC_TOE_ERROR__NOT_PLAYERS_TURN,
+  TIC_TAC_TOE_ERROR__TILE_OUT_OF_BOUNDS,
+  TIC_TAC_TOE_ERROR__TILE_ALREADY_SET,
+  TIC_TAC_TOE_ERROR__GAME_STILL_ACTIVE,
+  TIC_TAC_TOE_ERROR__NOT_A_PLAYER,
+  type TicTacToeError,
+} from "../generated/tic_tac_toe";
 
-const VAULT_ERROR_CODES: Record<number, VaultError> = {
-  [VAULT_ERROR__VAULT_ALREADY_EXISTS]: VAULT_ERROR__VAULT_ALREADY_EXISTS,
-  [VAULT_ERROR__INVALID_AMOUNT]: VAULT_ERROR__INVALID_AMOUNT,
+const ERROR_CODES: Record<number, TicTacToeError> = {
+  [TIC_TAC_TOE_ERROR__GAME_ALREADY_OVER]: TIC_TAC_TOE_ERROR__GAME_ALREADY_OVER,
+  [TIC_TAC_TOE_ERROR__NOT_PLAYERS_TURN]: TIC_TAC_TOE_ERROR__NOT_PLAYERS_TURN,
+  [TIC_TAC_TOE_ERROR__TILE_OUT_OF_BOUNDS]:
+    TIC_TAC_TOE_ERROR__TILE_OUT_OF_BOUNDS,
+  [TIC_TAC_TOE_ERROR__TILE_ALREADY_SET]: TIC_TAC_TOE_ERROR__TILE_ALREADY_SET,
+  [TIC_TAC_TOE_ERROR__GAME_STILL_ACTIVE]: TIC_TAC_TOE_ERROR__GAME_STILL_ACTIVE,
+  [TIC_TAC_TOE_ERROR__NOT_A_PLAYER]: TIC_TAC_TOE_ERROR__NOT_A_PLAYER,
 };
 
 export function parseTransactionError(err: unknown): string {
-  // Wallet rejection (comes from wallet-standard, not a SolanaError)
   if (err instanceof Error && err.message.includes("User rejected")) {
     return "Transaction was rejected by the wallet.";
   }
 
-  // Anchor custom program errors — use the Codama-generated error messages
   if (
     isSolanaError(err, SOLANA_ERROR__INSTRUCTION_ERROR__CUSTOM) &&
     typeof err.context?.code === "number"
   ) {
-    const vaultError = VAULT_ERROR_CODES[err.context.code];
-    if (vaultError !== undefined) {
-      return getVaultErrorMessage(vaultError);
+    const known = ERROR_CODES[err.context.code];
+    if (known !== undefined) {
+      return getTicTacToeErrorMessage(known);
     }
   }
 
-  // For all other errors, kit's SolanaError already has readable messages.
-  // Walk the cause chain to find the deepest message.
   const message = getDeepestMessage(err);
   return message.length > 200 ? `${message.slice(0, 200)}...` : message;
 }

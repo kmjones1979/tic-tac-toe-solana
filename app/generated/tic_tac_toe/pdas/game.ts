@@ -10,26 +10,29 @@ import {
   getAddressEncoder,
   getBytesEncoder,
   getProgramDerivedAddress,
+  getU64Encoder,
   type Address,
   type ProgramDerivedAddress,
 } from "@solana/kit";
 
-export type VaultSeeds = {
-  signer: Address;
+export type GameSeeds = {
+  playerOne: Address;
+  gameId: number | bigint;
 };
 
-export async function findVaultPda(
-  seeds: VaultSeeds,
+export async function findGamePda(
+  seeds: GameSeeds,
   config: { programAddress?: Address | undefined } = {},
 ): Promise<ProgramDerivedAddress> {
   const {
-    programAddress = "A4QTSDrKfk3x5vw1CekMotw6PD89yFHhUCKmbR68zg7T" as Address<"A4QTSDrKfk3x5vw1CekMotw6PD89yFHhUCKmbR68zg7T">,
+    programAddress = "CVXwW52wHhVqQ5whZVfmgu28bcsGgYtmKf5KwPHSTfZb" as Address<"CVXwW52wHhVqQ5whZVfmgu28bcsGgYtmKf5KwPHSTfZb">,
   } = config;
   return await getProgramDerivedAddress({
     programAddress,
     seeds: [
-      getBytesEncoder().encode(new Uint8Array([118, 97, 117, 108, 116])),
-      getAddressEncoder().encode(seeds.signer),
+      getBytesEncoder().encode(new Uint8Array([103, 97, 109, 101])),
+      getAddressEncoder().encode(seeds.playerOne),
+      getU64Encoder().encode(seeds.gameId),
     ],
   });
 }

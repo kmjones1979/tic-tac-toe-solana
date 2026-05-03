@@ -1,0 +1,11 @@
+---
+alwaysApply: true
+---
+
+# Github
+
+After every feature make sure create a new branch for that feature... also file a pull request into the main branch.
+
+# Solana
+
+Always check the solana docs here for reference https://solana.com/docs/intro/installation

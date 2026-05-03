@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useCallback,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useCallback, type ReactNode } from "react";
 import type { ClusterMoniker } from "../lib/solana-client";
 import { CLUSTERS } from "../lib/solana-client";
 import { getExplorerUrl } from "../lib/explorer";
@@ -19,30 +13,18 @@ type ClusterContextValue = {
 
 const ClusterContext = createContext<ClusterContextValue | null>(null);
 
-const STORAGE_KEY = "solana-cluster";
-function getInitialCluster(): ClusterMoniker {
-  if (typeof window === "undefined") return "devnet";
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored && CLUSTERS.includes(stored as ClusterMoniker)) {
-    return stored as ClusterMoniker;
-  }
-  return "devnet";
-}
-
 export { CLUSTERS };
 
 export function ClusterProvider({ children }: { children: ReactNode }) {
-  const [cluster, setClusterState] =
-    useState<ClusterMoniker>(getInitialCluster);
+  const cluster: ClusterMoniker = "devnet";
 
-  const setCluster = useCallback((c: ClusterMoniker) => {
-    setClusterState(c);
-    localStorage.setItem(STORAGE_KEY, c);
+  const setCluster = useCallback((_c: ClusterMoniker) => {
+    // devnet-only — no other clusters supported
   }, []);
 
   const explorerUrl = useCallback(
     (path: string) => getExplorerUrl(path, cluster),
-    [cluster]
+    [],
   );
 
   return (

@@ -5,7 +5,7 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-vault = "A4QTSDrKfk3x5vw1CekMotw6PD89yFHhUCKmbR68zg7T"
+tic_tac_toe = "CVXwW52wHhVqQ5whZVfmgu28bcsGgYtmKf5KwPHSTfZb"
 
 [registry]
 url = "https://api.apr.dev"
