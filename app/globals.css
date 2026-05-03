@@ -1,71 +1,150 @@
 @import "tailwindcss";
 
 :root {
-  /* Core palette */
-  --ink-black: #001011;
-  --dark-teal: #093a3e;
-  --tropical-teal: #3aafb9;
-  --electric-aqua: #64e9ee;
-  --sky-blue: #97c8eb;
+  /* Palette — HEX */
+  --lime-cream: #fffd98;
+  --celadon: #bde4a7;
+  --celadon-2: #b3d2b2;
+  --powder-blue: #9fbbcc;
+  --wisteria-blue: #7a9cc6;
 
-  /* HSL equivalents */
-  --ink-black-hsl: 184 100% 3%;
-  --dark-teal-hsl: 185 75% 14%;
-  --tropical-teal-hsl: 185 52% 48%;
-  --electric-aqua-hsl: 182 80% 66%;
-  --sky-blue-hsl: 205 68% 76%;
+  /* Palette — HSL (space-separated for hsl(var(--x) / a)) */
+  --lime-cream-hsl: 59 100% 80%;
+  --celadon-hsl: 98 53% 77%;
+  --celadon-2-hsl: 118 26% 76%;
+  --powder-blue-hsl: 203 31% 71%;
+  --wisteria-blue-hsl: 213 40% 63%;
 
   /* Gradients */
-  --gradient-top: linear-gradient(0deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-right: linear-gradient(90deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-bottom: linear-gradient(180deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-left: linear-gradient(270deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-top-right: linear-gradient(45deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-bottom-right: linear-gradient(135deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-top-left: linear-gradient(225deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-bottom-left: linear-gradient(315deg, #001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
-  --gradient-radial: radial-gradient(#001011, #093a3e, #3aafb9, #64e9ee, #97c8eb);
+  --gradient-top: linear-gradient(
+    0deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-right: linear-gradient(
+    90deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-bottom: linear-gradient(
+    180deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-left: linear-gradient(
+    270deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-top-right: linear-gradient(
+    45deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-bottom-right: linear-gradient(
+    135deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-top-left: linear-gradient(
+    225deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-bottom-left: linear-gradient(
+    315deg,
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
+  --gradient-radial: radial-gradient(
+    #fffd98,
+    #bde4a7,
+    #b3d2b2,
+    #9fbbcc,
+    #7a9cc6
+  );
 
-  /* Legacy theme aliases (so untouched template components still pull from the palette) */
-  --background: var(--ink-black);
-  --foreground: var(--sky-blue);
-  --primary: var(--tropical-teal);
-  --primary-foreground: var(--ink-black);
-  --muted: color-mix(in srgb, var(--sky-blue) 60%, transparent);
-  --muted-foreground: color-mix(in srgb, var(--sky-blue) 70%, transparent);
-  --card: color-mix(in srgb, var(--dark-teal) 80%, transparent);
-  --card-foreground: var(--sky-blue);
-  --popover: var(--dark-teal);
-  --popover-foreground: var(--sky-blue);
-  --border: color-mix(in srgb, var(--tropical-teal) 40%, transparent);
-  --border-low: color-mix(in srgb, var(--tropical-teal) 25%, transparent);
-  --input: color-mix(in srgb, var(--tropical-teal) 40%, transparent);
-  --accent: var(--tropical-teal);
-  --accent-foreground: var(--ink-black);
-  --cream: color-mix(in srgb, var(--dark-teal) 60%, transparent);
+  /*
+   * Legacy semantic names — mapped so existing Tailwind classes stay coherent
+   * on a light pastel shell (board cells stay deep; page uses --background).
+   */
+  --ink-black: color-mix(in srgb, var(--wisteria-blue) 26%, #0f172a 74%);
+  --dark-teal: color-mix(
+    in srgb,
+    var(--powder-blue) 70%,
+    var(--wisteria-blue) 30%
+  );
+  --tropical-teal: var(--wisteria-blue);
+  --electric-aqua: var(--celadon);
+  --sky-blue: color-mix(in srgb, var(--wisteria-blue) 42%, #1e293b 58%);
+
+  --background: var(--lime-cream);
+  --foreground: color-mix(in srgb, var(--wisteria-blue) 38%, #0f172a 62%);
+  --primary: var(--wisteria-blue);
+  --primary-foreground: var(--lime-cream);
+  --muted: color-mix(in srgb, var(--powder-blue) 42%, transparent);
+  --muted-foreground: color-mix(in srgb, var(--foreground) 72%, transparent);
+  --card: color-mix(in srgb, var(--celadon-2) 50%, var(--powder-blue) 50%);
+  --card-foreground: var(--foreground);
+  --popover: var(--powder-blue);
+  --popover-foreground: var(--foreground);
+  --border: color-mix(in srgb, var(--wisteria-blue) 42%, transparent);
+  --border-low: color-mix(in srgb, var(--wisteria-blue) 26%, transparent);
+  --input: color-mix(in srgb, var(--wisteria-blue) 32%, transparent);
+  --accent: var(--celadon);
+  --accent-foreground: var(--foreground);
+  --cream: color-mix(in srgb, var(--celadon) 38%, var(--lime-cream) 62%);
   --destructive: #ef4444;
-  --destructive-foreground: #ef4444;
-  --ring: var(--electric-aqua);
-  --secondary: var(--dark-teal);
-  --secondary-foreground: var(--sky-blue);
+  --destructive-foreground: #fef2f2;
+  --ring: var(--wisteria-blue);
+  --secondary: var(--powder-blue);
+  --secondary-foreground: var(--foreground);
   --radius: 0.625rem;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 .dark {
-  /* Same palette in dark mode — there is no light mode */
+  /* Light pastel theme only — dark class kept for compatibility */
 }
 
 @theme inline {
-  /* Custom palette tokens */
+  --color-lime-cream: var(--lime-cream);
+  --color-celadon: var(--celadon);
+  --color-celadon-2: var(--celadon-2);
+  --color-powder-blue: var(--powder-blue);
+  --color-wisteria-blue: var(--wisteria-blue);
+
   --color-ink-black: var(--ink-black);
   --color-dark-teal: var(--dark-teal);
   --color-tropical-teal: var(--tropical-teal);
   --color-electric-aqua: var(--electric-aqua);
   --color-sky-blue: var(--sky-blue);
 
-  /* Background image utilities (-> bg-app-gradient, bg-app-gradient-radial, ...) */
   --background-image-app-gradient: var(--gradient-bottom-right);
   --background-image-app-gradient-top: var(--gradient-top);
   --background-image-app-gradient-right: var(--gradient-right);
@@ -73,10 +152,8 @@
   --background-image-app-gradient-left: var(--gradient-left);
   --background-image-app-gradient-radial: var(--gradient-radial);
 
-  /* Shadow */
-  --shadow-aqua-glow: 0 0 24px rgba(100, 233, 238, 0.45);
+  --shadow-aqua-glow: 0 0 28px rgba(122, 156, 198, 0.5);
 
-  /* Legacy mappings preserved so untouched components keep working */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -108,8 +185,8 @@
 @layer base {
   html,
   body {
-    background-color: var(--ink-black);
-    color: var(--sky-blue);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
   }
 

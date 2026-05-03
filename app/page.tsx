@@ -68,17 +68,17 @@ export default function Home() {
                 </a>
               ),
             }
-          : undefined,
+          : undefined
       );
     }
   };
 
   return (
-    <div className="relative min-h-screen bg-ink-black text-sky-blue">
-      <div className="pointer-events-none absolute inset-0 bg-app-gradient opacity-10" />
+    <div className="relative min-h-screen bg-background text-foreground">
+      <div className="pointer-events-none absolute inset-0 bg-app-gradient opacity-25" />
       <div className="relative z-10">
         <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-          <span className="text-sm font-semibold tracking-wide text-sky-blue/80">
+          <span className="text-sm font-semibold tracking-wide text-foreground/80">
             Decentralized Tic Tac Toe
           </span>
           <div className="flex items-center gap-3">
@@ -89,7 +89,7 @@ export default function Home() {
 
         <main className="mx-auto max-w-5xl px-6 pb-24">
           <section className="pt-4 pb-10">
-            <h1 className="bg-gradient-to-r from-tropical-teal via-electric-aqua to-sky-blue bg-clip-text text-5xl font-black leading-tight tracking-tight text-transparent md:text-7xl">
+            <h1 className="bg-gradient-to-r from-wisteria-blue via-powder-blue to-celadon bg-clip-text text-5xl font-black leading-tight tracking-tight text-transparent md:text-7xl">
               Tic Tac Toe
               <br />
               On Solana

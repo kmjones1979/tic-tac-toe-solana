@@ -9,11 +9,7 @@ import { WalletButton } from "../../components/wallet-button";
 
 type Params = { pda: string };
 
-export default function GamePage({
-  params,
-}: {
-  params: Promise<Params>;
-}) {
+export default function GamePage({ params }: { params: Promise<Params> }) {
   const { pda } = use(params);
 
   let gameAddress: Address | null = null;
@@ -24,13 +20,13 @@ export default function GamePage({
   }
 
   return (
-    <div className="relative min-h-screen bg-ink-black text-sky-blue">
-      <div className="pointer-events-none absolute inset-0 bg-app-gradient opacity-10" />
+    <div className="relative min-h-screen bg-background text-foreground">
+      <div className="pointer-events-none absolute inset-0 bg-app-gradient opacity-25" />
       <div className="relative z-10">
         <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-5">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-wide text-sky-blue/80 transition hover:text-electric-aqua"
+            className="text-sm font-semibold tracking-wide text-foreground/80 transition hover:text-wisteria-blue"
           >
             ← Lobby
           </Link>
